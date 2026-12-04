@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: englishlab
+      POSTGRES_USER: englishlab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U englishlab -d englishlab']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://englishlab:${POSTGRES_PASSWORD:-local-dev-only}@db:5432/englishlab
+      AUTO_WORKER: '1'
+      INBOX_DIR: /app/inbox
+      GENERATOR: ${GENERATOR:-demo}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      ENGLISHLAB_GATEWAY_URL: ${ENGLISHLAB_GATEWAY_URL:-}
+      ENGLISHLAB_GATEWAY_KEY: ${ENGLISHLAB_GATEWAY_KEY:-}
+    volumes:
+      - './inbox:/app/inbox'
+      - './.private/progressme-collector:/app/progressme-captures:ro'
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ['127.0.0.1:8000:8000']
+  web:
+    build: ./frontend
+    ports: ['127.0.0.1:5173:5173']
+    depends_on: [api]
+volumes:
+  pgdata:

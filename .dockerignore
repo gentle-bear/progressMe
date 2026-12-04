@@ -1,0 +1,17 @@
+.git
+.env
+.venv
+.private
+inbox
+*.db
+**/__pycache__
+.pytest_cache
+frontend/node_modules
+frontend/dist
+.env.*
+*.sqlite*
+*.pem
+*.key
+*.dump
+*.sql.gz
+supabase/.temp

@@ -1,0 +1,5 @@
+[
+  {"source":"demo","external_id":"general-1","textbook":"General English A2+","module":"Everyday life","title":"Habits and routines","completed":true,"completed_on":"2026-11-24","topics":["Present Simple"],"material":"Daily habits; third person singular; do/does; adverbs of frequency."},
+  {"source":"demo","external_id":"business-1","textbook":"Business English B1","module":"Working life","title":"Work in progress","completed":true,"completed_on":"2026-11-25","topics":["Present Continuous"],"material":"Actions in progress: be + verb-ing; temporary situations."},
+  {"source":"demo","external_id":"grammar-1","textbook":"Grammar practice","module":"Nouns","title":"A, an and the","completed":true,"completed_on":"2026-11-26","topics":["Articles"],"material":"Indefinite and definite articles in simple noun phrases."}
+]
